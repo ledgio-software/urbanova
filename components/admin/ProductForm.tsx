@@ -210,7 +210,7 @@ export function ProductForm({ categories, product }: Props) {
         value={form.slug || slugify(form.name)}
         onChange={handleChange}
         placeholder="auto-generated"
-        pattern="^[a-z0-9-]+$"
+        pattern="^[a-z0-9\-]+$"
       />
 
       <div>
