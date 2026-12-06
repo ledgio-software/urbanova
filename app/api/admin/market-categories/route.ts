@@ -9,8 +9,8 @@ import { adminServerError } from '@/lib/api-errors'
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  if (!(await requireAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
+    if (!(await requireAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     const categories = await prisma.category.findMany({
       where: { kind: 'market' },
       orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
@@ -38,8 +38,7 @@ export async function POST(req: NextRequest) {
   const parsed = CreateSchema.safeParse(body)
   if (!parsed.success) return NextResponse.json({ error: 'Enter a name (2–40 characters)' }, { status: 422 })
 
-  const names = 'suggested' in parsed.data ? SUGGESTED_MARKET_CATEGORIES : [parsed.data.name]
-  try {
+    const names = 'suggested' in parsed.data ? SUGGESTED_MARKET_CATEGORIES : [parsed.data.name]
     const existing = new Set((await prisma.category.findMany({ select: { slug: true } })).map((c) => c.slug))
     const toCreate = names.filter((n) => !existing.has(marketSlug(n)))
     if (toCreate.length === 0) return NextResponse.json({ error: 'That category already exists' }, { status: 409 })
@@ -49,6 +48,6 @@ export async function POST(req: NextRequest) {
     })
     return NextResponse.json({ created: toCreate.length }, { status: 201 })
   } catch (err) {
-    return adminServerError(err, 'Adding categories')
+    return adminServerError(err, 'Saving the category')
   }
 }
