@@ -39,7 +39,6 @@ export async function POST(req: NextRequest) {
     const parsed = CreateSchema.safeParse(body)
     if (!parsed.success) return NextResponse.json({ error: 'Enter a name (2–40 characters)' }, { status: 422 })
 
-  try {
     const names = 'suggested' in parsed.data ? SUGGESTED_MARKET_CATEGORIES : [parsed.data.name]
     const existing = new Set((await prisma.category.findMany({ select: { slug: true } })).map((c) => c.slug))
     const toCreate = names.filter((n) => !existing.has(marketSlug(n)))
