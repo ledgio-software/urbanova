@@ -4,12 +4,13 @@ import { prisma } from '@/lib/db'
 import { requireAdmin } from '@/lib/authz'
 import { SUGGESTED_MARKET_CATEGORIES } from '@/lib/market'
 import { slugify } from '@/lib/partners'
+import { adminServerError } from '@/lib/api-errors'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
+  if (!(await requireAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
-    if (!(await requireAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     const categories = await prisma.category.findMany({
       where: { kind: 'market' },
       orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
@@ -17,8 +18,7 @@ export async function GET() {
     })
     return NextResponse.json(categories)
   } catch (err) {
-    console.error('[market-categories GET]', err)
-    return NextResponse.json({ error: 'Failed to load categories' }, { status: 500 })
+    return adminServerError(err, 'Loading categories')
   }
 }
 
@@ -39,7 +39,8 @@ export async function POST(req: NextRequest) {
     const parsed = CreateSchema.safeParse(body)
     if (!parsed.success) return NextResponse.json({ error: 'Enter a name (2–40 characters)' }, { status: 422 })
 
-    const names = 'suggested' in parsed.data ? SUGGESTED_MARKET_CATEGORIES : [parsed.data.name]
+  const names = 'suggested' in parsed.data ? SUGGESTED_MARKET_CATEGORIES : [parsed.data.name]
+  try {
     const existing = new Set((await prisma.category.findMany({ select: { slug: true } })).map((c) => c.slug))
     const toCreate = names.filter((n) => !existing.has(marketSlug(n)))
     if (toCreate.length === 0) return NextResponse.json({ error: 'That category already exists' }, { status: 409 })
@@ -49,7 +50,6 @@ export async function POST(req: NextRequest) {
     })
     return NextResponse.json({ created: toCreate.length }, { status: 201 })
   } catch (err) {
-    console.error('[market-categories POST]', err)
-    return NextResponse.json({ error: 'Failed to save category' }, { status: 500 })
+    return adminServerError(err, 'Adding categories')
   }
 }
