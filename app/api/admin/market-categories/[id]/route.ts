@@ -13,28 +13,38 @@ async function marketCategory(id: string) {
 
 // Rename only — the slug (URL) stays the same so links keep working.
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!(await requireAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  const { id } = await params
-  if (!(await marketCategory(id))) return NextResponse.json({ error: 'Not found' }, { status: 404 })
-  let body: unknown
   try {
-    body = await req.json()
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
+    if (!(await requireAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    const { id } = await params
+    if (!(await marketCategory(id))) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    let body: unknown
+    try {
+      body = await req.json()
+    } catch {
+      return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
+    }
+    const parsed = z.object({ name: z.string().trim().min(2).max(40) }).safeParse(body)
+    if (!parsed.success) return NextResponse.json({ error: 'Enter a name (2–40 characters)' }, { status: 422 })
+    await prisma.category.update({ where: { id }, data: { name: parsed.data.name } })
+    revalidateMarketPages()
+    return NextResponse.json({ ok: true })
+  } catch (err) {
+    console.error('[market-categories PUT]', err)
+    return NextResponse.json({ error: 'Failed to rename category' }, { status: 500 })
   }
-  const parsed = z.object({ name: z.string().trim().min(2).max(40) }).safeParse(body)
-  if (!parsed.success) return NextResponse.json({ error: 'Enter a name (2–40 characters)' }, { status: 422 })
-  await prisma.category.update({ where: { id }, data: { name: parsed.data.name } })
-  revalidateMarketPages()
-  return NextResponse.json({ ok: true })
 }
 
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!(await requireAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
-  const { id } = await params
-  const c = await marketCategory(id)
-  if (!c) return NextResponse.json({ error: 'Not found' }, { status: 404 })
-  if (c._count.products > 0) return NextResponse.json({ error: 'Products use this category — move them first' }, { status: 409 })
-  await prisma.category.delete({ where: { id } })
-  return NextResponse.json({ ok: true })
+  try {
+    if (!(await requireAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    const { id } = await params
+    const c = await marketCategory(id)
+    if (!c) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    if (c._count.products > 0) return NextResponse.json({ error: 'Products use this category — move them first' }, { status: 409 })
+    await prisma.category.delete({ where: { id } })
+    return NextResponse.json({ ok: true })
+  } catch (err) {
+    console.error('[market-categories DELETE]', err)
+    return NextResponse.json({ error: 'Failed to delete category' }, { status: 500 })
+  }
 }
