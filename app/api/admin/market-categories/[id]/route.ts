@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { prisma } from '@/lib/db'
 import { requireAdmin } from '@/lib/authz'
 import { revalidateMarketPages } from '@/lib/market-cache'
+import { adminServerError } from '@/lib/api-errors'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,8 +30,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     revalidateMarketPages()
     return NextResponse.json({ ok: true })
   } catch (err) {
-    console.error('[market-categories PUT]', err)
-    return NextResponse.json({ error: 'Failed to rename category' }, { status: 500 })
+    return adminServerError(err, 'Renaming the category')
   }
 }
 
@@ -44,7 +44,6 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     await prisma.category.delete({ where: { id } })
     return NextResponse.json({ ok: true })
   } catch (err) {
-    console.error('[market-categories DELETE]', err)
-    return NextResponse.json({ error: 'Failed to delete category' }, { status: 500 })
+    return adminServerError(err, 'Deleting the category')
   }
 }
