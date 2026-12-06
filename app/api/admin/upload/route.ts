@@ -14,7 +14,8 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(await storeUpload(file, 'products'))
   } catch (error) {
+    const message = error instanceof Error ? error.message : 'Upload failed'
     console.error('Upload error:', error)
-    return NextResponse.json({ error: 'Upload failed' }, { status: 500 })
+    return NextResponse.json({ error: message }, { status: 500 })
   }
 }
