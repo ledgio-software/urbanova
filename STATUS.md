@@ -4,6 +4,22 @@ Reverse-chronological. Update this file after every meaningful change.
 
 ---
 
+## 2026-12-29 — Fix: product form showed an empty Category list with no explanation
+
+**What:** Founder report: couldn't fill in the category. When the database is behind the code (`categories.kind` missing), Admin → New Product swallowed the error and showed an empty required Category dropdown, so no product could be saved; Edit Product showed "not found". Both pages now show the real reason (shared `adminLoadError` in `lib/api-errors.ts`). New Product also says so when there are no Shop categories.
+
+**Verified:** typecheck + production build; browser test against four local databases (pre-Nova Market schema, current, upgraded from the old schema, no categories): the form shows the reason when it can't load, and categories can be picked and added once the schema is updated. The live database itself was not reachable from this session.
+
+**Fresh Supabase setup:** `scripts/supabase-setup.sql` creates all tables, Shop categories and delivery zones in an empty Supabase project from its SQL Editor, and blocks the public Data API (row level security). Tested on an empty Postgres: matches the Prisma schema, categories load and can be added.
+
+**Database switch:** the founder chose a fresh Supabase project (no data copied) and reports it is set up and the Vercel variables are updated. Not verified from this session. The old database is untouched.
+
+**If staying on the old database instead:** it needs `npx prisma db push`. From the pre-Nova Market schema that stops at a "might be data loss" warning about two new unique constraints (`partners.customDomain`, `products.partnerId + sourceProductId`); both are on new, empty columns (tested: existing rows kept).
+
+**Still open:** the Migrate DB workflow and CI don't run — GitHub reports "account is locked due to a billing issue". The `DATABASE_URL`/`DIRECT_URL` Actions secrets should point at the Supabase session pooler (5432).
+
+---
+
 ## 2026-11-11 — Fix: Market Categories page did nothing when the server failed
 
 **What:** Founder report: couldn't add market categories. When the live database hadn't been updated with the new columns (`npx prisma db push`), the categories API crashed, and the page swallowed the error: it showed "No market categories yet" and the Add buttons silently did nothing.
