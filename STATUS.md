@@ -10,6 +10,8 @@ Reverse-chronological. Update this file after every meaningful change.
 
 **Verified:** typecheck + production build; browser test against four local databases (pre-Nova Market schema, current, upgraded from the old schema, no categories): the form shows the reason when it can't load, and categories can be picked and added once the schema is updated. The live database itself was not reachable from this session.
 
+**Fresh Supabase setup:** `scripts/supabase-setup.sql` creates all tables, Shop categories and delivery zones in an empty Supabase project from its SQL Editor, and blocks the public Data API (row level security). Tested on an empty Postgres: matches the Prisma schema, categories load and can be added.
+
 **Action for founder:** the Migrate DB workflow hasn't run on recent merges — GitHub reports "account is locked due to a billing issue". Run `npx prisma db push` against the live database from a terminal. From the pre-Nova Market schema it stops at a "might be data loss" warning about two new unique constraints (`partners.customDomain`, `products.partnerId + sourceProductId`); both involve new, empty columns, so answering `y` is safe (tested: existing rows kept). Stop if it warns about anything else. The workflow can't answer that prompt, so fixing billing alone won't apply this update; it matters for later ones.
 
 ---
