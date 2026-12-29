@@ -4,6 +4,16 @@ Reverse-chronological. Update this file after every meaningful change.
 
 ---
 
+## 2026-12-29 — Fix: product form showed an empty Category list with no explanation
+
+**What:** Founder report: couldn't fill in the category. When the database is behind the code (`categories.kind` missing), Admin → New Product swallowed the error and showed an empty required Category dropdown, so no product could be saved; Edit Product showed "not found". Both pages now show the real reason (shared `adminLoadError` in `lib/api-errors.ts`). New Product also says so when there are no Shop categories.
+
+**Verified:** typecheck + production build; browser test against four local databases (pre-Nova Market schema, current, upgraded from the old schema, no categories): the form shows the reason when it can't load, and categories can be picked and added once the schema is updated. The live database itself was not reachable from this session.
+
+**Action for founder:** the Migrate DB workflow hasn't run on recent merges — GitHub reports "account is locked due to a billing issue". Run `npx prisma db push` against the live database from a terminal. From the pre-Nova Market schema it stops at a "might be data loss" warning about two new unique constraints (`partners.customDomain`, `products.partnerId + sourceProductId`); both involve new, empty columns, so answering `y` is safe (tested: existing rows kept). Stop if it warns about anything else. The workflow can't answer that prompt, so fixing billing alone won't apply this update; it matters for later ones.
+
+---
+
 ## 2026-11-11 — Fix: Market Categories page did nothing when the server failed
 
 **What:** Founder report: couldn't add market categories. When the live database hadn't been updated with the new columns (`npx prisma db push`), the categories API crashed, and the page swallowed the error: it showed "No market categories yet" and the Add buttons silently did nothing.

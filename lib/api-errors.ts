@@ -9,9 +9,13 @@ export function isSchemaOutOfDate(err: unknown): boolean {
 export const SCHEMA_OUT_OF_DATE =
   'The database hasn’t been updated for this version of the site yet. Run “npx prisma db push” on the live database, then try again.'
 
-/** JSON error for admin APIs: a clear message when the database needs updating, a generic one otherwise. */
-export function adminServerError(err: unknown, what: string) {
+/** Logs the error and returns the message to show an admin: clear when the database needs updating, generic otherwise. */
+export function adminLoadError(err: unknown, what: string): string {
   console.error(`${what} failed:`, err)
-  if (isSchemaOutOfDate(err)) return NextResponse.json({ error: SCHEMA_OUT_OF_DATE }, { status: 503 })
-  return NextResponse.json({ error: `${what} failed — please try again` }, { status: 500 })
+  return isSchemaOutOfDate(err) ? SCHEMA_OUT_OF_DATE : `${what} failed — please try again`
+}
+
+/** JSON error for admin APIs. */
+export function adminServerError(err: unknown, what: string) {
+  return NextResponse.json({ error: adminLoadError(err, what) }, { status: isSchemaOutOfDate(err) ? 503 : 500 })
 }
