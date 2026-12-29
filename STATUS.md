@@ -12,7 +12,11 @@ Reverse-chronological. Update this file after every meaningful change.
 
 **Fresh Supabase setup:** `scripts/supabase-setup.sql` creates all tables, Shop categories and delivery zones in an empty Supabase project from its SQL Editor, and blocks the public Data API (row level security). Tested on an empty Postgres: matches the Prisma schema, categories load and can be added.
 
-**Action for founder:** the Migrate DB workflow hasn't run on recent merges — GitHub reports "account is locked due to a billing issue". Run `npx prisma db push` against the live database from a terminal. From the pre-Nova Market schema it stops at a "might be data loss" warning about two new unique constraints (`partners.customDomain`, `products.partnerId + sourceProductId`); both involve new, empty columns, so answering `y` is safe (tested: existing rows kept). Stop if it warns about anything else. The workflow can't answer that prompt, so fixing billing alone won't apply this update; it matters for later ones.
+**Database switch:** the founder chose a fresh Supabase project (no data copied) and reports it is set up and the Vercel variables are updated. Not verified from this session. The old database is untouched.
+
+**If staying on the old database instead:** it needs `npx prisma db push`. From the pre-Nova Market schema that stops at a "might be data loss" warning about two new unique constraints (`partners.customDomain`, `products.partnerId + sourceProductId`); both are on new, empty columns (tested: existing rows kept).
+
+**Still open:** the Migrate DB workflow and CI don't run — GitHub reports "account is locked due to a billing issue". The `DATABASE_URL`/`DIRECT_URL` Actions secrets should point at the Supabase session pooler (5432).
 
 ---
 
