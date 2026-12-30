@@ -1051,7 +1051,7 @@ Setup: `docs/PARTNER_WEBSITES.md` (wildcard domain on Vercel nameservers, `PARTN
 
 - `STORE_PICKUP_ADDRESS` (where riders collect URBANOVA orders).
 - Meta Business account for WhatsApp; Google Maps API key for distance pricing.
-- Existing `/track-order` page finds orders by partial phone number — anyone can look up someone else's order. Should switch to order number + phone (or the new tracking code).
+- ~~`/track-order` found orders by partial phone number~~ Fixed Dec 2026: needs the order number **and** the full phone number used at checkout; shows no name, phone, email or address.
 
 ---
 

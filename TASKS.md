@@ -119,5 +119,5 @@ A task is only `[x]` when the feature is verified working — not just coded.
 - [ ] WhatsApp Business API messages (needs Meta Business verification)
 - [ ] Partner orders: choose "partner delivers" or "URBANOVA delivers"
 - [ ] Outside-business booking page with distance pricing (Google Maps API key) + payment
-- [ ] Fix `/track-order` privacy: don't find orders by partial phone number
+- [x] Fix `/track-order` privacy: needs order number + full phone number
 

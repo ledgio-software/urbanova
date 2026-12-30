@@ -4,6 +4,17 @@ Reverse-chronological. Update this file after every meaningful change.
 
 ---
 
+## 2026-12-30 — Fix: Track Order showed orders to strangers
+
+**What:** `/track-order` matched any part of a phone number, so typing one digit could show someone else's order (items, total, date).
+- Now needs the order number **and** the full phone number used at checkout (any way of writing it: 024…, +233…, 00233…). Same message whether the order doesn't exist or the phone is wrong.
+- New `POST /api/track-order` (Zod, 10 tries per 5 minutes per IP); the phone number no longer goes in the page address. Reply holds no name, phone, email or address.
+- **Also fixed:** unpaid orders from a stockist told the customer to pay URBANOVA's MoMo number; they now show the stockist's, like the confirmation page.
+
+**Verified:** typecheck + production build; 20 checks against a local Postgres (partial/wrong/other customer's phone, wildcards, phone formats, rate limit, old `?query=` links, stockist payee, phone-width page).
+
+---
+
 ## 2026-12-30 — Movement page trimmed to what visitors need
 
 **What:** Founder request — take internal content off the public site, especially `/movement` (Reference H.1, H.4 updated).
