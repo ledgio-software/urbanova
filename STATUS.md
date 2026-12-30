@@ -4,6 +4,17 @@ Reverse-chronological. Update this file after every meaningful change.
 
 ---
 
+## 2026-12-30 — Movement page trimmed to what visitors need
+
+**What:** Founder request — take internal content off the public site, especially `/movement` (Reference H.1, H.4 updated).
+- **Removed from `/movement`:** Two Arms, Getting Seen / Fair & Open, partner types table, recognition levels, partner process and standards, How the Movement Is Funded, Money Principles, The Road Ahead, policy list. Commission and planning wording trimmed from Programs and Partners.
+- **Kept:** hero, gallery, What We Believe, five programs, short Partner With Us + Become a Partner, Shop Now.
+- **Footer:** Movement Policies link removed (policy pages stay online, linked from the other policy pages); Instagram and X icons removed because they led nowhere — add back when the accounts are supplied.
+
+**Verified:** typecheck + production build; page checked in a browser at desktop and phone width.
+
+---
+
 ## 2026-12-29 — Fix: product form showed an empty Category list with no explanation
 
 **What:** Founder report: couldn't fill in the category. When the database is behind the code (`categories.kind` missing), Admin → New Product swallowed the error and showed an empty required Category dropdown, so no product could be saved; Edit Product showed "not found". Both pages now show the real reason (shared `adminLoadError` in `lib/api-errors.ts`). New Product also says so when there are no Shop categories.

@@ -863,8 +863,8 @@ URBANOVA is a new streetwear and lifestyle clothing brand built around the ident
 | Source document | Path | Used for |
 |---|---|---|
 | Vision & Mission v1.0 | `docs/approved/URBANOVA_Vision_Mission.md` | `/vision-mission` page |
-| The URBANOVA Movement v1.0 | `docs/approved/URBANOVA_Movement.md` | `/movement` page (programs, partners, funding, roadmap) |
-| Foundation Phases v1.0 | `docs/approved/URBANOVA_Foundation_Phases.md` | Public "Road Ahead" summary on `/movement`. **Internal plan — budget, risks, team roles, gates and 30-day checklist are not published.** |
+| The URBANOVA Movement v1.0 | `docs/approved/URBANOVA_Movement.md` | `/movement` page (beliefs, programs, partners) |
+| Foundation Phases v1.0 | `docs/approved/URBANOVA_Foundation_Phases.md` | Not published since Dec 2026. **Internal plan — budget, risks, team roles, gates and 30-day checklist are not published.** |
 | Policies and Terms & Conditions v1.0 | `docs/approved/URBANOVA_Policies_Terms.md` | `/legal/[slug]` pages (below) |
 
 ### H.1 New and changed pages (extends Part D)
@@ -872,7 +872,7 @@ URBANOVA is a new streetwear and lifestyle clothing brand built around the ident
 | Route | Content |
 |---|---|
 | `/vision-mission` | Vision, mission, values, who we serve, commitments, manifesto |
-| `/movement` | Two arms, five programs, showcase & fairness, partners, funding, road ahead, movement policy links. Anchors: `#partners`, `#policies` |
+| `/movement` | Crew gallery, what we believe, five programs, short partner section. Anchor: `#partners`. (Trimmed Dec 2026, founder request: no internal planning content — see H.4) |
 | `/legal/terms-of-service` | Terms & Conditions of Sale (Policies s.2) |
 | `/legal/privacy-policy` | Privacy Policy (s.3) |
 | `/legal/shipping-returns` | Shipping & Delivery (s.5) + Returns, Exchanges & Refunds (s.6). Zones table is read live from `delivery_zones` |
@@ -881,7 +881,7 @@ URBANOVA is a new streetwear and lifestyle clothing brand built around the ident
 | `/legal/membership-terms`, `spotlight-consent`, `partner-sponsorship`, `donations-fundraising`, `starter-fund`, `safeguarding`, `community-code` | Movement policies (s.8, 9, 11–15) |
 | `/legal/complaints` | Complaints Policy (s.17) |
 
-Header gains **Movement**; footer gains Vision & Mission, The Movement, Partner With Us, Terms & Conditions, Website Terms, Complaints, Movement Policies.
+Header gains **Movement**; footer gains Vision & Mission, The Movement, Partner With Us, Terms & Conditions, Website Terms, Complaints. (Movement Policies link removed Dec 2026; the policy pages stay online, linked from the other policy pages.)
 
 ### H.2 Business rules that change
 
@@ -906,6 +906,7 @@ Business identity (name, registration no., TIN, address, digital address, phone,
 | Nova Market Seller Terms (s.10) | Document says publish only when the marketplace launches; needs specific legal review |
 | Conflict of Interest, Fraud & Financial Controls (s.16, 18) | Internal policies |
 | Movement funding split (50/25/15/10), partner tier amounts, Year 1/3 targets, budget | Marked as placeholders by the source documents |
+| Two-arms structure, funding sources, money principles, sponsor types and levels, selection process, roadmap | Internal planning; removed from `/movement` Dec 2026 at the founder's request |
 | Spotlight, Join the Movement, Donate, Annual Report pages | Need schema/API not defined in A.4 and the safeguarding/donation gates in the Foundation Phases plan |
 
 ### H.5 Open items (founder action required)
